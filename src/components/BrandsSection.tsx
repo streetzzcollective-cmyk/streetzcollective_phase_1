@@ -4,7 +4,7 @@ import BrandCard from '@/components/BrandCard';
 
 export default function BrandsSection() {
   return (
-    <section id="brands" className="py-24 lg:py-32 relative">
+    <section id="brands" className="py-16 lg:py-24 relative">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute inset-0" style={{
@@ -19,35 +19,34 @@ export default function BrandsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="text-center mb-16 lg:mb-24"
+          className="text-center mb-10 lg:mb-14"
         >
           <motion.p
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="industrial-text text-sm text-accent mb-4 tracking-[0.3em]"
+            className="industrial-text text-sm text-accent mb-3 tracking-[0.3em]"
           >
             The Ecosystem
           </motion.p>
-          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-foreground mb-6">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-foreground mb-4">
             Seven Divisions
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-            Each brand carries the CLEAN-UI DNA while serving distinct communities, 
-            united by authenticity and industrial craftsmanship.
+          <p className="text-muted-foreground max-w-xl mx-auto text-base">
+            Each brand carries the CLEAN-UI DNA while serving distinct communities.
           </p>
         </motion.div>
 
-        {/* Brand Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8">
+        {/* Brand Cards Grid - Tighter spacing */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
           {cleanUIBrands.slice(0, 4).map((brand, index) => (
             <BrandCard key={brand.id} brand={brand} index={index} />
           ))}
         </div>
 
-        {/* Second Row - 3 Cards Centered */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mt-6 lg:mt-8 max-w-5xl mx-auto">
+        {/* Second Row - 3 Cards Centered with tighter spacing */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 lg:gap-5 mt-3 sm:mt-4 lg:mt-5 max-w-4xl mx-auto">
           {cleanUIBrands.slice(4).map((brand, index) => (
             <BrandCard key={brand.id} brand={brand} index={index + 4} />
           ))}
