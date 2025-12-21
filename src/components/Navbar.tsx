@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ChevronDown } from 'lucide-react';
-import { cleanUIBrands } from '@/data/brands';
+import { Menu, X, ChevronDown, User, Heart, ShoppingBag, LogIn } from 'lucide-react';
+import { cleanUIBrands, brandIcons } from '@/data/brands';
 import { Button } from '@/components/ui/button';
 
 export default function Navbar() {
@@ -51,24 +51,27 @@ export default function Navbar() {
                     transition={{ duration: 0.2 }}
                     className="absolute top-full left-0 mt-2 w-72 glass rounded-lg p-2 bg-popover border border-border/50"
                   >
-                    {cleanUIBrands.map((brand, index) => (
-                      <motion.a
-                        key={brand.id}
-                        href={`#${brand.id}`}
-                        initial={{ opacity: 0, x: -10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: index * 0.05 }}
-                        className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-secondary/50 transition-colors group"
-                      >
-                        <span className="text-xl">{brand.icon}</span>
-                        <div>
-                          <p className="text-sm font-medium text-foreground group-hover:text-accent transition-colors">
-                            {brand.title}
-                          </p>
-                          <p className="text-xs text-muted-foreground">{brand.subtitle}</p>
-                        </div>
-                      </motion.a>
-                    ))}
+                    {cleanUIBrands.map((brand, index) => {
+                      const IconComponent = brandIcons[brand.iconName];
+                      return (
+                        <motion.a
+                          key={brand.id}
+                          href={`#${brand.id}`}
+                          initial={{ opacity: 0, x: -10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: index * 0.05 }}
+                          className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-secondary/50 transition-colors group"
+                        >
+                          <IconComponent className="w-5 h-5" style={{ color: brand.color }} />
+                          <div>
+                            <p className="text-sm font-medium text-foreground group-hover:text-accent transition-colors">
+                              {brand.title}
+                            </p>
+                            <p className="text-xs text-muted-foreground">{brand.subtitle}</p>
+                          </div>
+                        </motion.a>
+                      );
+                    })}
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -85,10 +88,21 @@ export default function Navbar() {
             </a>
           </div>
 
-          {/* CTA Button */}
-          <div className="hidden lg:block">
-            <Button variant="brand" size="lg">
-              Shop Now
+          {/* User Actions */}
+          <div className="hidden lg:flex items-center gap-2">
+            <Button variant="ghost" size="icon" className="text-foreground/80 hover:text-foreground">
+              <Heart className="w-5 h-5" />
+            </Button>
+            <Button variant="ghost" size="icon" className="text-foreground/80 hover:text-foreground">
+              <ShoppingBag className="w-5 h-5" />
+            </Button>
+            <Button variant="ghost" size="sm" className="text-foreground/80 hover:text-foreground gap-2">
+              <LogIn className="w-4 h-4" />
+              Login
+            </Button>
+            <Button variant="brand" size="sm">
+              <User className="w-4 h-4 mr-2" />
+              Sign Up
             </Button>
           </div>
 
@@ -114,20 +128,36 @@ export default function Navbar() {
           >
             <div className="container mx-auto px-4 py-6 space-y-4">
               <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Divisions</p>
-              {cleanUIBrands.map((brand) => (
-                <a
-                  key={brand.id}
-                  href={`#${brand.id}`}
-                  onClick={() => setIsOpen(false)}
-                  className="flex items-center gap-3 py-2"
-                >
-                  <span className="text-xl">{brand.icon}</span>
-                  <span className="text-foreground">{brand.title}</span>
-                </a>
-              ))}
-              <div className="pt-4 border-t border-border/30">
-                <Button variant="brand" size="lg" className="w-full">
-                  Shop Now
+              {cleanUIBrands.map((brand) => {
+                const IconComponent = brandIcons[brand.iconName];
+                return (
+                  <a
+                    key={brand.id}
+                    href={`#${brand.id}`}
+                    onClick={() => setIsOpen(false)}
+                    className="flex items-center gap-3 py-2"
+                  >
+                    <IconComponent className="w-5 h-5" style={{ color: brand.color }} />
+                    <span className="text-foreground">{brand.title}</span>
+                  </a>
+                );
+              })}
+              <div className="pt-4 border-t border-border/30 flex flex-col gap-3">
+                <div className="flex gap-2">
+                  <Button variant="ghost" size="icon" className="flex-1">
+                    <Heart className="w-5 h-5" />
+                  </Button>
+                  <Button variant="ghost" size="icon" className="flex-1">
+                    <ShoppingBag className="w-5 h-5" />
+                  </Button>
+                </div>
+                <Button variant="outline" className="w-full gap-2">
+                  <LogIn className="w-4 h-4" />
+                  Login
+                </Button>
+                <Button variant="brand" className="w-full gap-2">
+                  <User className="w-4 h-4" />
+                  Sign Up
                 </Button>
               </div>
             </div>

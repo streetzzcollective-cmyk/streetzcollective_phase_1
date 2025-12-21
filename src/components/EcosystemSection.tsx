@@ -1,11 +1,15 @@
 import { motion } from 'framer-motion';
-import { cleanUIBrands } from '@/data/brands';
+import { cleanUIBrands, brandIcons } from '@/data/brands';
+import ScrollingShapes from '@/components/3d/ScrollingShapes';
 
 export default function EcosystemSection() {
   return (
     <section id="ecosystem" className="py-24 lg:py-32 relative overflow-hidden">
       {/* Background Gradient */}
       <div className="absolute inset-0 bg-gradient-radial from-secondary/50 to-background" />
+      
+      {/* 3D Floating Shapes */}
+      <ScrollingShapes />
 
       <div className="container mx-auto px-4 sm:px-6 relative">
         {/* Section Header */}
@@ -80,6 +84,7 @@ export default function EcosystemSection() {
               const radius = 45;
               const x = 50 + radius * Math.cos((angle * Math.PI) / 180);
               const y = 50 + radius * Math.sin((angle * Math.PI) / 180);
+              const IconComponent = brandIcons[brand.iconName];
 
               return (
                 <motion.div
@@ -109,7 +114,7 @@ export default function EcosystemSection() {
                         borderWidth: 2,
                       }}
                     >
-                      <span className="text-2xl sm:text-3xl">{brand.icon}</span>
+                      <IconComponent className="w-6 h-6 sm:w-8 sm:h-8" style={{ color: brand.color }} />
                     </div>
                     
                     {/* Tooltip */}

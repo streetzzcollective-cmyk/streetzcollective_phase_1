@@ -1,4 +1,6 @@
 import { motion } from 'framer-motion';
+import { Gem, Zap, Link2, Globe } from 'lucide-react';
+import ScrollingShapes from '@/components/3d/ScrollingShapes';
 
 const timelineEvents = [
   {
@@ -24,16 +26,19 @@ const timelineEvents = [
 ];
 
 const values = [
-  { icon: "💎", title: "Authenticity", description: "Real stories, real culture, real impact" },
-  { icon: "⚡", title: "Innovation", description: "Pushing boundaries in design and function" },
-  { icon: "🔗", title: "Unity", description: "Seven divisions, one family" },
-  { icon: "🌍", title: "Global Reach", description: "Built from the block, worn by the world" },
+  { icon: Gem, title: "Authenticity", description: "Real stories, real culture, real impact" },
+  { icon: Zap, title: "Innovation", description: "Pushing boundaries in design and function" },
+  { icon: Link2, title: "Unity", description: "Seven divisions, one family" },
+  { icon: Globe, title: "Global Reach", description: "Built from the block, worn by the world" },
 ];
 
 export default function HeritageSection() {
   return (
-    <section id="heritage" className="py-24 lg:py-32 relative">
-      <div className="container mx-auto px-4 sm:px-6">
+    <section id="heritage" className="py-24 lg:py-32 relative overflow-hidden">
+      {/* 3D Floating Shapes */}
+      <ScrollingShapes />
+
+      <div className="container mx-auto px-4 sm:px-6 relative">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -74,7 +79,11 @@ export default function HeritageSection() {
               <div className={`ml-12 md:ml-0 md:w-1/2 ${
                 index % 2 === 0 ? 'md:pr-12 md:text-right' : 'md:pl-12 md:text-left'
               }`}>
-                <div className="glass p-6 rounded-lg border border-border/50 hover:border-accent/30 transition-colors">
+                <motion.div 
+                  className="glass p-6 rounded-lg border border-border/50 hover:border-accent/30 transition-colors"
+                  whileHover={{ scale: 1.02, rotateY: 3 }}
+                  style={{ transformStyle: 'preserve-3d' }}
+                >
                   <span className="industrial-text text-sm text-accent tracking-wider">
                     {event.year}
                   </span>
@@ -84,11 +93,16 @@ export default function HeritageSection() {
                   <p className="text-muted-foreground text-sm">
                     {event.description}
                   </p>
-                </div>
+                </motion.div>
               </div>
 
               {/* Node */}
-              <div className="absolute left-4 md:left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-accent border-4 border-background" />
+              <motion.div 
+                className="absolute left-4 md:left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-accent border-4 border-background"
+                whileInView={{ scale: [0, 1.2, 1] }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.2 + 0.3 }}
+              />
             </motion.div>
           ))}
         </div>
@@ -105,41 +119,46 @@ export default function HeritageSection() {
             Core Values
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {values.map((value, index) => (
-              <motion.div
-                key={value.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                whileHover={{ y: -8 }}
-                className="group text-center p-8 glass rounded-lg border border-border/50 hover:border-accent/50 transition-all duration-300"
-              >
-                <motion.span
-                  className="text-4xl block mb-4"
-                  animate={{ rotate: [0, 5, -5, 0] }}
-                  transition={{ duration: 2, repeat: Infinity, delay: index * 0.5 }}
+            {values.map((value, index) => {
+              const IconComponent = value.icon;
+              return (
+                <motion.div
+                  key={value.title}
+                  initial={{ opacity: 0, y: 20, rotateX: 20 }}
+                  whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  whileHover={{ y: -8, rotateY: 5, scale: 1.02 }}
+                  className="group text-center p-8 glass rounded-lg border border-border/50 hover:border-accent/50 transition-all duration-300"
+                  style={{ transformStyle: 'preserve-3d', perspective: '1000px' }}
                 >
-                  {value.icon}
-                </motion.span>
-                <h4 className="font-display text-xl text-foreground mb-2">
-                  {value.title}
-                </h4>
-                <p className="text-sm text-muted-foreground">
-                  {value.description}
-                </p>
-              </motion.div>
-            ))}
+                  <motion.div
+                    className="inline-block mb-4"
+                    whileHover={{ rotateY: 180 }}
+                    transition={{ duration: 0.6 }}
+                  >
+                    <IconComponent className="w-10 h-10 text-accent mx-auto" />
+                  </motion.div>
+                  <h4 className="font-display text-xl text-foreground mb-2">
+                    {value.title}
+                  </h4>
+                  <p className="text-sm text-muted-foreground">
+                    {value.description}
+                  </p>
+                </motion.div>
+              );
+            })}
           </div>
         </motion.div>
 
         {/* Manifesto Quote */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0, scale: 0.95, rotateX: 10 }}
+          whileInView={{ opacity: 1, scale: 1, rotateX: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
           className="relative max-w-3xl mx-auto text-center p-12 glass-gold rounded-lg"
+          style={{ transformStyle: 'preserve-3d', perspective: '1000px' }}
         >
           <div className="absolute -top-4 left-1/2 -translate-x-1/2">
             <span className="text-6xl text-accent opacity-50">"</span>

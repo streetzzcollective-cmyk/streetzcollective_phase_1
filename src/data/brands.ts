@@ -1,3 +1,4 @@
+import { Building2, Cog, Sparkles, Globe, Link, Radio, Rocket } from 'lucide-react';
 import brandStreetz from '@/assets/brand-streetz.jpg';
 import brandDez from '@/assets/brand-dez.jpg';
 import brandJanai from '@/assets/brand-janai.jpg';
@@ -15,8 +16,18 @@ export interface CleanUIBrand {
   image: string;
   color: string;
   category: string;
-  icon: string;
+  iconName: 'Building2' | 'Cog' | 'Sparkles' | 'Globe' | 'Link' | 'Radio' | 'Rocket';
 }
+
+export const brandIcons = {
+  Building2,
+  Cog,
+  Sparkles,
+  Globe,
+  Link,
+  Radio,
+  Rocket,
+};
 
 export const cleanUIBrands: CleanUIBrand[] = [
   {
@@ -28,7 +39,7 @@ export const cleanUIBrands: CleanUIBrand[] = [
     image: brandStreetz,
     color: "#8B4513",
     category: "streetwear",
-    icon: "🏙️"
+    iconName: "Building2"
   },
   {
     id: "dez-streetz",
@@ -39,7 +50,7 @@ export const cleanUIBrands: CleanUIBrand[] = [
     image: brandDez,
     color: "#A0522D",
     category: "tactical",
-    icon: "⚙️"
+    iconName: "Cog"
   },
   {
     id: "janai-lynn",
@@ -50,7 +61,7 @@ export const cleanUIBrands: CleanUIBrand[] = [
     image: brandJanai,
     color: "#CD853F",
     category: "luxury",
-    icon: "✨"
+    iconName: "Sparkles"
   },
   {
     id: "strz-wear",
@@ -61,7 +72,7 @@ export const cleanUIBrands: CleanUIBrand[] = [
     image: brandStrz,
     color: "#D2691E",
     category: "essentials",
-    icon: "🌍"
+    iconName: "Globe"
   },
   {
     id: "hardware-division",
@@ -72,7 +83,7 @@ export const cleanUIBrands: CleanUIBrand[] = [
     image: brandHardware,
     color: "#B8860B",
     category: "hardware",
-    icon: "🔗"
+    iconName: "Link"
   },
   {
     id: "streetz-media",
@@ -83,7 +94,7 @@ export const cleanUIBrands: CleanUIBrand[] = [
     image: brandMedia,
     color: "#DAA520",
     category: "media",
-    icon: "📡"
+    iconName: "Radio"
   },
   {
     id: "future-expansions",
@@ -94,6 +105,6 @@ export const cleanUIBrands: CleanUIBrand[] = [
     image: brandFuture,
     color: "#F4A460",
     category: "future",
-    icon: "🚀"
+    iconName: "Rocket"
   }
 ];

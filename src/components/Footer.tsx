@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Instagram, Twitter, Youtube, Mail } from 'lucide-react';
-import { cleanUIBrands } from '@/data/brands';
+import { cleanUIBrands, brandIcons } from '@/data/brands';
 
 export default function Footer() {
   const socialLinks = [
@@ -63,17 +63,20 @@ export default function Footer() {
                 Divisions
               </h3>
               <div className="grid grid-cols-2 gap-4">
-                {cleanUIBrands.map((brand) => (
-                  <motion.a
-                    key={brand.id}
-                    href={`#${brand.id}`}
-                    whileHover={{ x: 4 }}
-                    className="group flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    <span>{brand.icon}</span>
-                    <span>{brand.title.split('™')[0]}</span>
-                  </motion.a>
-                ))}
+                {cleanUIBrands.map((brand) => {
+                  const IconComponent = brandIcons[brand.iconName];
+                  return (
+                    <motion.a
+                      key={brand.id}
+                      href={`#${brand.id}`}
+                      whileHover={{ x: 4 }}
+                      className="group flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      <IconComponent className="w-4 h-4" style={{ color: brand.color }} />
+                      <span>{brand.title.split('™')[0]}</span>
+                    </motion.a>
+                  );
+                })}
               </div>
             </motion.div>
           </div>
