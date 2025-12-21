@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import type { CleanUIBrand } from '@/data/brands';
+import { CleanUIBrand, brandIcons } from '@/data/brands';
 
 interface BrandCardProps {
   brand: CleanUIBrand;
@@ -10,6 +10,7 @@ interface BrandCardProps {
 
 export default function BrandCard({ brand, index }: BrandCardProps) {
   const [isHovered, setIsHovered] = useState(false);
+  const IconComponent = brandIcons[brand.iconName];
 
   return (
     <motion.div
@@ -77,7 +78,7 @@ export default function BrandCard({ brand, index }: BrandCardProps) {
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold industrial-text uppercase tracking-wider backdrop-blur-sm"
                 style={{ backgroundColor: `${brand.color}30`, color: brand.color, border: `1px solid ${brand.color}40` }}
               >
-                <span>{brand.icon}</span>
+                <IconComponent className="w-3 h-3" />
                 {brand.category}
               </span>
             </motion.div>
