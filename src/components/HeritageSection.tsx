@@ -6,17 +6,17 @@ const timelineEvents = [
   {
     year: "Origin",
     title: "The Vision",
-    description: "CLEAN-UI was born from the streets with a mission to create authentic, industrial-grade fashion for the culture.",
+    description: "Streetz Collective™ was born from the streets with a mission to create authentic, industrial-grade fashion for the culture.",
   },
   {
     year: "Growth",
     title: "Division Expansion",
-    description: "Seven distinct divisions emerged, each serving unique communities while sharing the CLEAN-UI DNA.",
+    description: "Seven distinct divisions emerged, each serving unique communities while sharing the Streetz Collective™ DNA.",
   },
   {
     year: "Now",
     title: "Global Movement",
-    description: "From the block to the world, CLEAN-UI stands as a testament to authentic streetwear culture.",
+    description: "From the block to the world, Streetz Collective™ stands as a testament to authentic streetwear culture.",
   },
   {
     year: "Future",
@@ -51,7 +51,7 @@ export default function HeritageSection() {
             Our Story
           </p>
           <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-foreground mb-6">
-            The CLEAN-UI Heritage
+            The Streetz Collective™ Heritage
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
             A journey from the streets to global recognition, 
@@ -165,11 +165,11 @@ export default function HeritageSection() {
           </div>
           <blockquote className="font-luxury text-2xl sm:text-3xl text-foreground mb-6 leading-relaxed">
             We don't follow trends. We document truth. 
-            From the concrete to the catwalk, CLEAN-UI is 
+            From the concrete to the catwalk, Streetz Collective™ is 
             the uniform of the uncompromising.
           </blockquote>
           <cite className="industrial-text text-sm text-accent tracking-wider">
-            — THE CLEAN-UI MANIFESTO
+            — STREETZ COLLECTIVE™ MANIFESTO
           </cite>
         </motion.div>
       </div>

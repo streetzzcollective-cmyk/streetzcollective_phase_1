@@ -1,12 +1,39 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronDown, User, Heart, ShoppingBag, LogIn } from 'lucide-react';
-import { cleanUIBrands, brandIcons } from '@/data/brands';
+import { theStreetzCollectiveBrands, brandIcons } from '@/data/brands';
 import { Button } from '@/components/ui/button';
+import { useNavigate } from 'react-router-dom';
+import LoadingScreen from './LoadingScreen';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const navigate = useNavigate();
+
+  const getRoute = (brandId: string) => {
+    const routeMap: { [key: string]: string } = {
+      'streetz-wear': '/streetz-wear',
+      'dez-streetz': '/dez-streetz',
+      'janai-lynn': '/janai-lynn',
+      'strz-wear': '/strz-wear',
+      'hardware-division': '/hardware-division',
+      'streetz-media': '/streetz-media',
+      'future-expansions': '/future-expansions'
+    };
+    return routeMap[brandId] || '#';
+  };
+
+  const handleNavigation = (brandId: string) => {
+    const route = getRoute(brandId);
+    if (route !== '#') {
+      setIsLoading(true);
+      setTimeout(() => {
+        navigate(route);
+      }, 1000);
+    }
+  };
 
   return (
     <motion.nav
@@ -15,6 +42,9 @@ export default function Navbar() {
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
       className="fixed top-0 left-0 right-0 z-50 glass border-b border-border/30"
     >
+      <AnimatePresence>
+        {isLoading && <LoadingScreen />}
+      </AnimatePresence>
       <div className="container mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
@@ -25,7 +55,7 @@ export default function Navbar() {
             whileTap={{ scale: 0.98 }}
           >
             <span className="font-display text-3xl tracking-wider text-foreground">
-              CLEAN<span className="text-accent">-UI</span>
+              STREETZ <span className="text-accent">COLLECTIVE™</span>
             </span>
           </motion.a>
 
@@ -51,25 +81,24 @@ export default function Navbar() {
                     transition={{ duration: 0.2 }}
                     className="absolute top-full left-0 mt-2 w-72 glass rounded-lg p-2 bg-popover border border-border/50"
                   >
-                    {cleanUIBrands.map((brand, index) => {
+                    {theStreetzCollectiveBrands.map((brand, index) => {
                       const IconComponent = brandIcons[brand.iconName];
                       return (
-                        <motion.a
+                        <motion.button
                           key={brand.id}
-                          href={`#${brand.id}`}
+                          onClick={() => handleNavigation(brand.id)}
                           initial={{ opacity: 0, x: -10 }}
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: index * 0.05 }}
-                          className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-secondary/50 transition-colors group"
+                          className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-secondary/50 transition-colors group w-full text-left"
                         >
-                          <IconComponent className="w-5 h-5" style={{ color: brand.color }} />
                           <div>
                             <p className="text-sm font-medium text-foreground group-hover:text-accent transition-colors">
                               {brand.title}
                             </p>
                             <p className="text-xs text-muted-foreground">{brand.subtitle}</p>
                           </div>
-                        </motion.a>
+                        </motion.button>
                       );
                     })}
                   </motion.div>
@@ -128,18 +157,19 @@ export default function Navbar() {
           >
             <div className="container mx-auto px-4 py-6 space-y-4">
               <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Divisions</p>
-              {cleanUIBrands.map((brand) => {
+              {theStreetzCollectiveBrands.map((brand) => {
                 const IconComponent = brandIcons[brand.iconName];
                 return (
-                  <a
+                  <button
                     key={brand.id}
-                    href={`#${brand.id}`}
-                    onClick={() => setIsOpen(false)}
-                    className="flex items-center gap-3 py-2"
+                    onClick={() => {
+                      handleNavigation(brand.id);
+                      setIsOpen(false);
+                    }}
+                    className="flex items-center gap-3 py-2 w-full text-left"
                   >
-                    <IconComponent className="w-5 h-5" style={{ color: brand.color }} />
                     <span className="text-foreground">{brand.title}</span>
-                  </a>
+                  </button>
                 );
               })}
               <div className="pt-4 border-t border-border/30 flex flex-col gap-3">

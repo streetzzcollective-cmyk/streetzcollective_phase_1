@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Instagram, Twitter, Youtube, Mail } from 'lucide-react';
-import { cleanUIBrands, brandIcons } from '@/data/brands';
+import { theStreetzCollectiveBrands, brandIcons } from '@/data/brands';
 
 export default function Footer() {
   const socialLinks = [
@@ -23,7 +23,7 @@ export default function Footer() {
               viewport={{ once: true }}
             >
               <h2 className="font-display text-4xl sm:text-5xl text-foreground mb-4">
-                CLEAN<span className="text-accent">-UI</span>
+                STREETZ <span className="text-accent">COLLECTIVE™</span>
               </h2>
               <p className="tagline text-lg text-gold-muted mb-6">
                 "Where Truth Hits Harder Than Headlines"
@@ -63,7 +63,7 @@ export default function Footer() {
                 Divisions
               </h3>
               <div className="grid grid-cols-2 gap-4">
-                {cleanUIBrands.map((brand) => {
+                {theStreetzCollectiveBrands.map((brand) => {
                   const IconComponent = brandIcons[brand.iconName];
                   return (
                     <motion.a
@@ -72,8 +72,7 @@ export default function Footer() {
                       whileHover={{ x: 4 }}
                       className="group flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
                     >
-                      <IconComponent className="w-4 h-4" style={{ color: brand.color }} />
-                      <span>{brand.title.split('™')[0]}</span>
+                      <span className="underline decoration-1 underline-offset-2">{brand.title.split('™')[0]}</span>
                     </motion.a>
                   );
                 })}
@@ -94,18 +93,18 @@ export default function Footer() {
               </h3>
               <div className="space-y-4">
                 <a
-                  href="mailto:contact@clean-ui.com"
+                  href="mailto:contact@streetzcollective.com"
                   className="block text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
-                  contact@clean-ui.com
+                  contact@streetzcollective.com
                 </a>
                 <p className="text-sm text-muted-foreground">
                   Press & Media Inquiries:<br />
-                  media@clean-ui.com
+                  media@streetzcollective.com
                 </p>
                 <p className="text-sm text-muted-foreground">
                   Wholesale & Partnerships:<br />
-                  partners@clean-ui.com
+                  partners@streetzcollective.com
                 </p>
               </div>
             </motion.div>
@@ -121,7 +120,7 @@ export default function Footer() {
           className="pt-8 border-t border-border/30 flex flex-col sm:flex-row justify-between items-center gap-4"
         >
           <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} CLEAN-UI. All rights reserved.
+            © {new Date().getFullYear()} Streetz Collective™. All rights reserved.
           </p>
           <div className="flex gap-6">
             <a href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">

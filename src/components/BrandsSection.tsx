@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { cleanUIBrands } from '@/data/brands';
+import { theStreetzCollectiveBrands } from '@/data/brands';
 import BrandCard from '@/components/BrandCard';
 import ScrollingShapes from '@/components/3d/ScrollingShapes';
 
@@ -38,20 +38,20 @@ export default function BrandsSection() {
             Seven Divisions
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto text-base">
-            Each brand carries the CLEAN-UI DNA while serving distinct communities.
+            Each brand carries the Streetz Collective™ DNA while serving distinct communities.
           </p>
         </motion.div>
 
         {/* Brand Cards Grid - Tighter spacing */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
-          {cleanUIBrands.slice(0, 4).map((brand, index) => (
+          {theStreetzCollectiveBrands.slice(0, 4).map((brand, index) => (
             <BrandCard key={brand.id} brand={brand} index={index} />
           ))}
         </div>
 
         {/* Second Row - 3 Cards Centered with tighter spacing */}
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 lg:gap-5 mt-3 sm:mt-4 lg:mt-5 max-w-4xl mx-auto">
-          {cleanUIBrands.slice(4).map((brand, index) => (
+          {theStreetzCollectiveBrands.slice(4).map((brand, index) => (
             <BrandCard key={brand.id} brand={brand} index={index + 4} />
           ))}
         </div>

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { cleanUIBrands, brandIcons } from '@/data/brands';
+import { theStreetzCollectiveBrands, brandIcons } from '@/data/brands';
 import ScrollingShapes from '@/components/3d/ScrollingShapes';
 
 export default function EcosystemSection() {
@@ -24,7 +24,7 @@ export default function EcosystemSection() {
             Brand Architecture
           </p>
           <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-foreground mb-6">
-            The CLEAN-UI Ecosystem
+            The Streetz Collective™ Ecosystem
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
             A unified vision across seven divisions, each contributing to the 
@@ -43,8 +43,8 @@ export default function EcosystemSection() {
             className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10"
           >
             <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-background border-2 border-accent flex items-center justify-center animate-glow">
-              <span className="font-display text-2xl sm:text-3xl text-foreground">
-                CLEAN<span className="text-accent">-UI</span>
+              <span className="font-display text-lg sm:text-xl text-foreground text-center leading-tight">
+                STREETZ<br /><span className="text-accent">COLLECTIVE™</span>
               </span>
             </div>
           </motion.div>
@@ -79,8 +79,8 @@ export default function EcosystemSection() {
             />
 
             {/* Brand Nodes */}
-            {cleanUIBrands.map((brand, index) => {
-              const angle = (index * 360) / cleanUIBrands.length - 90;
+            {theStreetzCollectiveBrands.map((brand, index) => {
+              const angle = (index * 360) / theStreetzCollectiveBrands.length - 90;
               const radius = 45;
               const x = 50 + radius * Math.cos((angle * Math.PI) / 180);
               const y = 50 + radius * Math.sin((angle * Math.PI) / 180);

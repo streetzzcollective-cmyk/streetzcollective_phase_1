@@ -7,7 +7,7 @@ import brandHardware from '@/assets/brand-hardware.jpg';
 import brandMedia from '@/assets/brand-media.jpg';
 import brandFuture from '@/assets/brand-future.jpg';
 
-export interface CleanUIBrand {
+export interface TheStreetzCollectiveBrand {
   id: string;
   title: string;
   subtitle: string;
@@ -29,7 +29,7 @@ export const brandIcons = {
   Rocket,
 };
 
-export const cleanUIBrands: CleanUIBrand[] = [
+export const theStreetzCollectiveBrands: TheStreetzCollectiveBrand[] = [
   {
     id: "streetz-wear",
     title: "STREETZ WEAR™",
@@ -77,7 +77,7 @@ export const cleanUIBrands: CleanUIBrand[] = [
   {
     id: "hardware-division",
     title: "THE HARDWARE DIVISION",
-    subtitle: "Across All CLEAN-UI Brands",
+    subtitle: "Across All Streetz Collective™ Brands",
     tagline: "Shared Design DNA",
     description: "Accessories, buckles, zippers, and hardware that unify all divisions",
     image: brandHardware,
@@ -90,7 +90,7 @@ export const cleanUIBrands: CleanUIBrand[] = [
     title: "STREETZ MEDIA™",
     subtitle: "Culture & Communication Arm",
     tagline: "Word From The Streetz — Where Truth Hits Harder Than Headlines",
-    description: "The voice of CLEAN-UI - documenting and shaping street culture",
+    description: "The voice of Streetz Collective™ - documenting and shaping street culture",
     image: brandMedia,
     color: "#DAA520",
     category: "media",
@@ -100,7 +100,7 @@ export const cleanUIBrands: CleanUIBrand[] = [
     id: "future-expansions",
     title: "FUTURE EXPANSIONS",
     subtitle: "Concept Stage",
-    tagline: "The Next Chapter of CLEAN-UI",
+    tagline: "The Next Chapter of Streetz Collective™",
     description: "Performance Division, Atelier custom tailoring, Heirloom collectibles",
     image: brandFuture,
     color: "#F4A460",
@@ -108,3 +108,6 @@ export const cleanUIBrands: CleanUIBrand[] = [
     iconName: "Rocket"
   }
 ];
+
+// Compatibility export
+export const cleanUIBrands = theStreetzCollectiveBrands;

@@ -1,16 +1,40 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { CleanUIBrand, brandIcons } from '@/data/brands';
+import { TheStreetzCollectiveBrand, brandIcons } from '@/data/brands';
+import { useNavigate } from 'react-router-dom';
+import LoadingScreen from './LoadingScreen';
 
 interface BrandCardProps {
-  brand: CleanUIBrand;
+  brand: TheStreetzCollectiveBrand;
   index: number;
 }
 
 export default function BrandCard({ brand, index }: BrandCardProps) {
   const [isHovered, setIsHovered] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const navigate = useNavigate();
   const IconComponent = brandIcons[brand.iconName];
+
+  const handleClick = () => {
+    const routeMap: { [key: string]: string } = {
+      'streetz-wear': '/streetz-wear',
+      'dez-streetz': '/dez-streetz',
+      'janai-lynn': '/janai-lynn',
+      'strz-wear': '/strz-wear',
+      'hardware-division': '/hardware-division',
+      'streetz-media': '/streetz-media',
+      'future-expansions': '/future-expansions'
+    };
+    
+    const route = routeMap[brand.id];
+    if (route) {
+      setIsLoading(true);
+      setTimeout(() => {
+        navigate(route);
+      }, 1000);
+    }
+  };
 
   return (
     <motion.div
@@ -22,9 +46,13 @@ export default function BrandCard({ brand, index }: BrandCardProps) {
       className="group perspective-1000"
       style={{ perspective: '1000px' }}
     >
+      <AnimatePresence>
+        {isLoading && <LoadingScreen />}
+      </AnimatePresence>
       <motion.div
         onHoverStart={() => setIsHovered(true)}
         onHoverEnd={() => setIsHovered(false)}
+        onClick={handleClick}
         animate={{
           rotateY: isHovered ? 5 : 0,
           rotateX: isHovered ? -5 : 0,
