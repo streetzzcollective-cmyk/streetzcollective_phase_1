@@ -22,6 +22,7 @@ export default function BrandCard({ brand, index }: BrandCardProps) {
       'dez-streetz': '/dez-streetz',
       'janai-lynn': '/janai-lynn',
       'strz-wear': '/strz-wear',
+      'my-hood': '/my-hood',
       'hardware-division': '/hardware-division',
       'streetz-media': '/streetz-media',
       'future-expansions': '/future-expansions'

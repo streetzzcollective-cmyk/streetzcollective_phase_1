@@ -1,4 +1,4 @@
-import { Building2, Cog, Sparkles, Globe, Link, Radio, Rocket } from 'lucide-react';
+import { Building2, Cog, Sparkles, Globe, Link, Radio, Rocket, Home } from 'lucide-react';
 import brandStreetz from '@/assets/brand-streetz.jpg';
 import brandDez from '@/assets/brand-dez.jpg';
 import brandJanai from '@/assets/brand-janai.jpg';
@@ -6,6 +6,7 @@ import brandStrz from '@/assets/brand-strz.jpg';
 import brandHardware from '@/assets/brand-hardware.jpg';
 import brandMedia from '@/assets/brand-media.jpg';
 import brandFuture from '@/assets/brand-future.jpg';
+import brandMyHood from '@/assets/suit-8/IMG-20251119-WA0006.jpg';
 
 export interface TheStreetzCollectiveBrand {
   id: string;
@@ -16,7 +17,7 @@ export interface TheStreetzCollectiveBrand {
   image: string;
   color: string;
   category: string;
-  iconName: 'Building2' | 'Cog' | 'Sparkles' | 'Globe' | 'Link' | 'Radio' | 'Rocket';
+  iconName: 'Building2' | 'Cog' | 'Sparkles' | 'Globe' | 'Link' | 'Radio' | 'Rocket' | 'Home';
 }
 
 export const brandIcons = {
@@ -27,6 +28,7 @@ export const brandIcons = {
   Link,
   Radio,
   Rocket,
+  Home,
 };
 
 export const theStreetzCollectiveBrands: TheStreetzCollectiveBrand[] = [
@@ -73,6 +75,17 @@ export const theStreetzCollectiveBrands: TheStreetzCollectiveBrand[] = [
     color: "#D2691E",
     category: "essentials",
     iconName: "Globe"
+  },
+  {
+    id: "my-hood",
+    title: "MY HOOD™",
+    subtitle: "Neighborhood Culture Line",
+    tagline: "From the Hood to the World",
+    description: "Authentic streetwear born from the neighborhood, representing where we come from",
+    image: brandMyHood,
+    color: "#6B4423",
+    category: "streetwear",
+    iconName: "Home"
   },
   {
     id: "hardware-division",
